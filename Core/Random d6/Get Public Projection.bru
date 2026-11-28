@@ -1,0 +1,11 @@
+meta {
+  name: Get Random d6 Public Projection
+  type: http
+  seq: 5
+}
+
+get {
+  url: {{baseUrl}}/v1/random/d6/requests/{{randomD6RequestId}}/public
+  body: none
+  auth: none
+}

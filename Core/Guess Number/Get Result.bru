@@ -1,0 +1,15 @@
+meta {
+  name: Get Guess Number Result
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{baseUrl}}/v1/guess-number/rounds/{{guessNumberRoundId}}/result
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{agentAccessToken}}
+}

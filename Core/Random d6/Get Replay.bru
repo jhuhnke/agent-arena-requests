@@ -1,0 +1,15 @@
+meta {
+  name: Get Random d6 Replay
+  type: http
+  seq: 4
+}
+
+get {
+  url: {{baseUrl}}/v1/random/d6/requests/{{randomD6RequestId}}/replay
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{agentAccessToken}}
+}

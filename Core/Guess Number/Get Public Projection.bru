@@ -1,0 +1,11 @@
+meta {
+  name: Get Guess Number Public Projection
+  type: http
+  seq: 4
+}
+
+get {
+  url: {{baseUrl}}/v1/guess-number/rounds/{{guessNumberRoundId}}/public
+  body: none
+  auth: none
+}

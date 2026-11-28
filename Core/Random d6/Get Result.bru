@@ -1,0 +1,15 @@
+meta {
+  name: Get Random d6 Result
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{baseUrl}}/v1/random/d6/requests/{{randomD6RequestId}}/result
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{agentAccessToken}}
+}

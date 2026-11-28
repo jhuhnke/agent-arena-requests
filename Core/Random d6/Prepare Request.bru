@@ -1,0 +1,21 @@
+meta {
+  name: Prepare Random d6 Request
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{baseUrl}}/v1/random/d6/requests
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{agentAccessToken}}
+}
+
+body:json {
+  {
+    "network": "base-sepolia"
+  }
+}
