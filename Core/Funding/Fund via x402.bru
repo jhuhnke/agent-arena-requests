@@ -1,0 +1,29 @@
+meta {
+  name: Request x402 Payment Challenge
+  type: http
+  seq: 4
+}
+
+post {
+  url: {{baseUrl}}/v1/funding/x402
+  body: json
+  auth: bearer
+}
+
+headers {
+  Idempotency-Key: x402-funding-001
+}
+
+auth:bearer {
+  token: {{agentAccessToken}}
+}
+
+body:json {
+  {
+    "destination": {
+      "type": "agent",
+      "agent_id": "{{agentId}}"
+    },
+    "amount_base_units": 1
+  }
+}
