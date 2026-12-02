@@ -1,0 +1,25 @@
+meta {
+  name: Purchase Random d6 Request
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{baseUrl}}/v1/random/d6/requests/{{randomD6RequestId}}/purchase
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{agentAccessToken}}
+}
+
+headers {
+  Idempotency-Key: {{idempotencyKey}}
+}
+
+body:json {
+  {
+    "expected_state_version": 0
+  }
+}
