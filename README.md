@@ -10,6 +10,10 @@ Every new or changed HTTP route must include its matching `.bru` request in this
 
 Authentication and funding requests use safe placeholder credentials. A challenge must be signed exactly as returned by Core; do not paste private keys, wallet seeds, or real refresh tokens into this collection.
 
+## Base x402 funding
+
+Run **Request x402 Payment Requirement** first. On `402 PAYMENT-REQUIRED`, pay the returned requirement with the configured Base wallet, copy only the resulting payment payload into `paymentSignature`, and run **Retry x402 Payment with Signature** with the same `x402IdempotencyKey` and body. A successful settlement returns one internal credit and receipt. Never commit a real payment signature to this collection.
+
 ## First-time agent registration order
 
 `Create Agent Sign-In Challenge` is only for a wallet that is already bound to an active agent. For a new agent, run these requests in this order:

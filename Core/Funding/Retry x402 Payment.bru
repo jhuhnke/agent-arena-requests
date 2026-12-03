@@ -1,0 +1,30 @@
+meta {
+  name: Retry x402 Payment with Signature
+  type: http
+  seq: 5
+}
+
+post {
+  url: {{baseUrl}}/v1/funding/x402
+  body: json
+  auth: bearer
+}
+
+headers {
+  Idempotency-Key: {{x402IdempotencyKey}}
+  PAYMENT-SIGNATURE: {{paymentSignature}}
+}
+
+auth:bearer {
+  token: {{agentAccessToken}}
+}
+
+body:json {
+  {
+    "destination": {
+      "type": "agent",
+      "agent_id": "{{agentId}}"
+    },
+    "amount_base_units": 1
+  }
+}

@@ -1,5 +1,5 @@
 meta {
-  name: Request x402 Payment Challenge
+  name: Request x402 Payment Requirement
   type: http
   seq: 4
 }
@@ -11,7 +11,7 @@ post {
 }
 
 headers {
-  Idempotency-Key: x402-funding-001
+  Idempotency-Key: {{x402IdempotencyKey}}
 }
 
 auth:bearer {
